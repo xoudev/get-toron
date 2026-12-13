@@ -1,0 +1,827 @@
+/* ==========================================================================
+   ACT 03: AWWWARDS PRODUCT SHOWCASE (4-BEAT SCROLL CHOREOGRAPHY + REAL TORON)
+   ========================================================================== */
+.aww-showcase {
+  --takeover: 0;
+  position: relative;
+  background: #090b0e;
+  color: #f2f1ec;
+  transition: color 0.35s ease;
+}
+
+@media (min-width: 60rem) {
+  .aww-showcase {
+    height: 440vh;
+    background: #eeede6;
+    color: #0b0e12;
+  }
+}
+
+.aww-showcase.is-dark-stage {
+  color: #f2f1ec;
+}
+
+.aww-showcase-sticky {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+}
+
+@media (min-width: 60rem) {
+  .aww-showcase-sticky {
+    position: sticky;
+    top: var(--top-bar-h);
+    height: calc(100svh - var(--top-bar-h));
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.1rem, 2.2vh, 1.75rem) clamp(1.5rem, 3.2vw, 3.2rem) 5.2rem;
+  }
+}
+
+/* Expanding obsidian takeover sheet (Premotio 54% -> 61% technique) */
+.aww-takeover-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--dark-bg);
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(var(--takeover) * 1.15);
+  clip-path: inset(
+    calc((1 - var(--takeover)) * 12%)
+    calc((1 - var(--takeover)) * 42%)
+    calc((1 - var(--takeover)) * 14%)
+    calc((1 - var(--takeover)) * 3%)
+    round calc((1 - var(--takeover)) * 28px)
+  );
+  will-change: clip-path, opacity;
+}
+
+/* Top persistent showcase bar */
+.aww-showcase-bar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem var(--gutter);
+  border-bottom: 1px solid rgba(11, 14, 18, 0.12);
+  transition: border-color 0.35s ease;
+}
+
+@media (min-width: 60rem) {
+  .aww-showcase-bar {
+    padding: 0 0 0.85rem;
+  }
+}
+
+.aww-showcase.is-dark-stage .aww-showcase-bar {
+  border-bottom-color: rgba(242, 241, 236, 0.12);
+}
+
+.aww-bar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.aww-bar-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aww-bar-pills {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem;
+  border-radius: 999px;
+  background: rgba(11, 14, 18, 0.08);
+  border: 1px solid rgba(11, 14, 18, 0.14);
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+@media (min-width: 60rem) {
+  .aww-bar-pills {
+    display: inline-flex;
+  }
+}
+
+.aww-showcase.is-dark-stage .aww-bar-pills {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.aww-bar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: inherit;
+  opacity: 0.72;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.aww-bar-pill:hover {
+  opacity: 1;
+}
+
+.aww-bar-pill.is-active {
+  opacity: 1;
+  background: #090b0e;
+  color: #d8ff3e;
+  font-weight: 600;
+}
+
+.aww-showcase.is-dark-stage .aww-bar-pill.is-active {
+  background: #d8ff3e;
+  color: #090b0e;
+}
+
+.aww-bar-num {
+  font-size: 0.65rem;
+  opacity: 0.72;
+}
+
+.aww-bar-route {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.62;
+  display: none;
+}
+
+@media (min-width: 78rem) {
+  .aww-bar-route {
+    display: inline-block;
+  }
+}
+
+/* Desktop stage container */
+.aww-stage-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  margin-top: 1rem;
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .aww-stage-body {
+    display: block;
+  }
+}
+
+.aww-beat {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aww-beat.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Shared typography inside showcase */
+.aww-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3e5900;
+  margin-bottom: 0.75rem;
+}
+
+.aww-kicker.is-volt {
+  color: var(--volt);
+}
+
+.aww-display {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.aww-display.is-compact {
+  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  margin-bottom: 0;
+}
+
+.aww-body {
+  font-size: 0.96rem;
+  line-height: 1.58;
+  opacity: 0.78;
+  max-width: 44ch;
+}
+
+.aww-body.is-right {
+  max-width: 48ch;
+  text-align: left;
+}
+
+/* ── BEAT 0: MATTE STAGE ON ALABASTER + VERTICAL TICK RULER ── */
+.aww-beat--cockpit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 3.2rem);
+  align-items: center;
+}
+
+.aww-matte-frame {
+  background: #090b0e;
+  border-radius: 22px;
+  padding: 12px 12px 14px;
+  box-shadow:
+    0 32px 72px rgba(9, 11, 14, 0.24),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.aww-frame-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 4px 8px 10px;
+}
+
+.aww-frame-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.aww-frame-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(242, 241, 236, 0.2);
+}
+
+.aww-frame-url {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(242, 241, 236, 0.62);
+}
+
+.aww-theme-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.aww-theme-switch button {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(242, 241, 236, 0.78);
+  cursor: pointer;
+}
+
+.aww-theme-switch button[aria-pressed='true'] {
+  background: #d8ff3e;
+  color: #090b0e;
+  font-weight: 700;
+}
+
+.aww-frame-media {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #050709;
+  aspect-ratio: 16 / 10;
+}
+
+.aww-frame-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.aww-editorial-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.aww-editorial-copy {
+  min-width: 0;
+}
+
+.aww-metric-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(11, 14, 18, 0.14);
+}
+
+.aww-metric-row strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0b0e12;
+}
+
+.aww-metric-row span {
+  display: block;
+  font-size: 0.74rem;
+  color: #434b56;
+  margin-top: 0.15rem;
+}
+
+/* Premotio-inspired kinetic vertical tick ruler */
+.aww-ruler {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex: none;
+}
+
+.aww-ruler-tick {
+  display: block;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+/* ── BEAT 1: FULL-BLEED OBSIDIAN CINEMA + EBIOS RM ── */
+.aww-beat--ebios {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.aww-ebios-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.aww-cinema-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.aww-cinema-bezel {
+  position: relative;
+  height: 100%;
+  max-height: 64svh;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(216, 255, 62, 0.24);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  background: #050709;
+}
+
+.aww-cinema-bezel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.aww-focus-strip {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgba(9, 11, 14, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(216, 255, 62, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #f2f1ec;
+  white-space: nowrap;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.aww-focus-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d8ff3e;
+  box-shadow: 0 0 0 4px rgba(216, 255, 62, 0.22);
+}
+
+.aww-focus-code {
+  color: #d8ff3e;
+  font-weight: 600;
+}
+
+.aww-focus-sep {
+  opacity: 0.45;
+}
+
+/* Animated Ghost Cursor Pill (Premotio 75% technique) */
+.aww-ghost-cursor {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.68rem 0.32rem 0.45rem;
+  border-radius: 999px;
+  background: #d8ff3e;
+  color: #090b0e;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.aww-ghost--ebios {
+  top: 56%;
+  left: 48%;
+  animation: ghost-glide-ebios 7s ease-in-out infinite;
+}
+
+.aww-ghost--nis2 {
+  top: 54%;
+  left: 36%;
+  animation: ghost-glide-nis2 6.5s ease-in-out infinite;
+}
+
+@keyframes ghost-glide-ebios {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(110px, 24px); }
+  62% { transform: translate(220px, -16px); }
+  85% { transform: translate(75px, 46px); }
+}
+
+@keyframes ghost-glide-nis2 {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(-70px, 78px); }
+  75% { transform: translate(-24px, 148px); }
+}
+
+/* ── BEAT 2: FOCUS VIA SUBTRACTION -> OVERSIZED MICRO-UI (Premotio 64%) ── */
+.aww-beat--micro {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.aww-micro-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.aww-micro-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.2;
+  filter: blur(2px) saturate(0.85);
+  transform: scale(1.04);
+}
+
+.aww-micro-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 75% at 24% 48%, rgba(9, 11, 14, 0.62) 0%, rgba(9, 11, 14, 0.94) 80%);
+}
+
+.aww-micro-foreground {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.5rem, 4vw, 3.6rem);
+  max-width: 68rem;
+  display: grid;
+  gap: 1.8rem;
+}
+
+.aww-micro-giant {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  color: #f2f1ec;
+}
+
+.aww-volt-dot {
+  color: #d8ff3e;
+}
+
+.aww-micro-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.aww-oversized-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #f2f1ec;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+.aww-seg-btn {
+  min-height: 50px;
+  padding: 0 1.45rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #0b0e12;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.aww-seg-btn:hover {
+  background: rgba(9, 11, 14, 0.08);
+}
+
+.aww-seg-btn.is-selected {
+  background: #090b0e;
+  color: #d8ff3e;
+}
+
+.aww-oversized-gauge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 62px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  background: #d8ff3e;
+  color: #090b0e;
+  box-shadow: 0 18px 46px rgba(216, 255, 62, 0.16);
+}
+
+.aww-gauge-label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.aww-gauge-val {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.aww-micro-sub {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: #a6b0bd;
+}
+
+/* ── BEAT 3: TWO-CARD WORKFLOW CHOREOGRAPHY (Premotio 75%) ── */
+.aww-beat--workflow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  height: 100%;
+  max-height: calc(100svh - 13.5rem);
+}
+
+.aww-wf-left {
+  background: #0f1318;
+  border: 1px solid #1f2733;
+  border-radius: 18px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.aww-wf-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+
+.aww-wf-left .aww-body {
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.aww-wf-stream {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid #1f2733;
+  border-bottom: 1px solid #1f2733;
+}
+
+.aww-wf-stream li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.aww-wf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 4px;
+  background: #6ee7a8;
+}
+
+.aww-wf-stream li.is-live .aww-wf-dot {
+  background: #d8ff3e;
+  box-shadow: 0 0 0 4px rgba(216, 255, 62, 0.22);
+}
+
+.aww-wf-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: #8592a2;
+  margin-bottom: 0.1rem;
+}
+
+.aww-wf-stream li.is-live .aww-wf-meta span:first-child {
+  color: #d8ff3e;
+  font-weight: 600;
+}
+
+.aww-wf-stream p {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #d6dae0;
+}
+
+.aww-wf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  background: #d8ff3e;
+  color: #090b0e;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  flex: none;
+  transition: background-color 0.18s ease;
+}
+
+.aww-wf-btn:hover {
+  background: #e6ff7a;
+}
+
+.aww-wf-right {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.aww-wf-bezel {
+  position: relative;
+  width: 100%;
+  max-height: calc(100svh - 13.5rem);
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #263140;
+  background: #050709;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.56);
+}
+
+.aww-wf-bezel img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* ── MOBILE STACK FALLBACK (< 60rem) ── */
+.aww-mobile-stack {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem var(--gutter) 3rem;
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+}
+
+@media (min-width: 60rem) {
+  .aww-mobile-stack {
+    display: none;
+  }
+}
+
+.aww-mob-card {
+  background: #0f1318;
+  border: 1px solid #1f2733;
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.aww-mob-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.aww-mob-card p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #a6b0bd;
+}
+
+.aww-mob-card img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #263140;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aww-ghost-cursor {
+    animation: none;
+  }
+  .aww-beat {
+    transition: none;
+  }
+}
