@@ -151,8 +151,9 @@ export function App() {
 
               <div className="hero-right-copy">
                 <p>
-                  Toron unifie ISO/IEC 27001:2022, NIS 2 / ReCyF, RGPD et ISO 9001 autour d'un
-                  socle unique de contrôles, preuves, EBIOS RM guidé et exports scellés SHA-256.
+                  Toron unifie 10 référentiels (ISO/IEC 27001:2022, NIS 2 / ReCyF, DORA, SecNumCloud,
+                  RGPD, SOC 2, HDS, ISO 9001/22301/27701) autour d&apos;un socle unique : contrôles,
+                  EBIOS RM, vulnérabilités SLA, AIPD/DSAR, Pack d&apos;audit ZIP SHA-256, API REST et SSO OIDC.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
                   <a
@@ -181,7 +182,7 @@ export function App() {
             </div>
 
             <div className="hero-bottom-cue">
-              <span>ISO 27001 · NIS 2 · RGPD · EBIOS RM · TYPST SHA-256</span>
+              <span>10 RÉFÉRENTIELS · EBIOS RM · VULNÉRABILITÉS SLA · PACK ZIP SHA-256 · API &amp; SSO OIDC</span>
               <span>DÉFILER POUR EXPLORER</span>
             </div>
           </div>

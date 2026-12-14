@@ -211,13 +211,14 @@ export function ToronFinaleWebGL() {
               <p
                 style={{
                   margin: '0 0 1.35rem',
-                  maxWidth: '48ch',
+                  maxWidth: '52ch',
                   fontFamily: 'var(--font-sans)',
                   fontSize: '1rem',
                 }}
               >
-                Déployez Toron sur votre propre infrastructure (Docker Compose, PostgreSQL RLS,
-                relais SMTP d'entreprise) et explorez le code source complet sur GitHub.
+                Déployez Toron sur votre infrastructure avec ./install.sh (Docker Compose, Podman ou
+                Kubernetes / k3s), maintenez-le sans redéploiement via ./upgrade.sh et connectez-le
+                à votre SSO OIDC, SIEM ou CI/CD.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <a
@@ -244,8 +245,9 @@ export function ToronFinaleWebGL() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <strong>STACK &amp; INVARIANTS TORON</strong>
-              <span>Auto-hébergé · Docker Compose · PostgreSQL RLS · SMTP · Typst PDF</span>
-              <span>ISO/IEC 27001:2022 · NIS 2 / ReCyF · RGPD · ISO 9001</span>
+              <span>./install.sh · ./upgrade.sh · Docker / Podman / K8s · PostgreSQL RLS · S3/MinIO</span>
+              <span>SSO OIDC · API REST v1 · Webhooks HMAC · Pack Audit ZIP &amp; Typst SHA-256</span>
+              <span>ISO 27001 · NIS 2 · DORA · SecNumCloud · RGPD · SOC 2 · HDS · ISO 9001/22301/27701</span>
             </div>
           </div>
         </div>

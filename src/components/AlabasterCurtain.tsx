@@ -8,14 +8,19 @@ const COL_STAGGERS = [0.0, 0.16, 0.06, 0.24, 0.1, 0.2, 0.04];
 
 const MARQUEE_ITEMS = [
   'ISO/IEC 27001:2022',
-  'NIS 2 · RECYF',
-  'RGPD',
-  'ISO 9001:2015',
+  'NIS 2 · RECYF V2.5',
+  'DORA',
+  'SECNUMCLOUD 3.2',
+  'RGPD · AIPD & DSAR 30J',
+  'SOC 2 · HDS V2',
+  'ISO 9001 · 22301 · 27701',
   'EBIOS RM GUIDÉ',
-  'CHRONOLOGIE 24H · 72H · J+30',
-  'EXPORTS TYPST + SHA-256',
-  'SOUVERAINETÉ UE',
-  'ISOLATION POSTGRESQL RLS',
+  'VULNÉRABILITÉS & SLA CVSS',
+  'CALENDRIER SMSI .ICS',
+  'PACK AUDIT ZIP SHA-256',
+  'API REST V1 · WEBHOOKS HMAC',
+  'SSO OIDC · S3 / MINIO',
+  'DOCKER · PODMAN · KUBERNETES',
 ];
 
 export function AlabasterCurtain() {
@@ -133,11 +138,12 @@ export function AlabasterCurtain() {
                 <div className="alabaster-kicker" style={{ marginBottom: '0.75rem' }}>
                   MUTUALISATION NATIVE
                 </div>
-                <p className="slab-dot-metric">1 -&gt; 4 NORMES</p>
+                <p className="slab-dot-metric">1 -&gt; 10 NORMES</p>
               </div>
               <p className="slab-desc">
-                Une preuve bien rangée sert simultanément ISO/IEC 27001:2022, NIS 2 / ReCyF, RGPD
-                et ISO 9001:2015. Import Excel et CSV d'abord, zéro ressaisie entre audits.
+                468 exigences structurées prêtes à l&apos;emploi : ISO 27001, NIS 2 / ReCyF, DORA,
+                SecNumCloud 3.2, RGPD (Registre, AIPD, DSAR 30 j), SOC 2, HDS, ISO 9001, 22301 et
+                27701. Zéro ressaisie entre audits.
               </p>
             </article>
 
@@ -152,8 +158,9 @@ export function AlabasterCurtain() {
                 <p className="slab-dot-metric">24H · 72H · J+30</p>
               </div>
               <p className="slab-desc">
-                Chronologie NIS 2 calculée automatiquement, analyse EBIOS RM guidée et livrables
-                PDF Typst scellés par empreinte SHA-256 vérifiable publiquement.
+                Chronologie NIS 2, EBIOS RM, suivi des pentests &amp; vulnérabilités (SLA CVSS),
+                approbation documentaire §7.5, calendrier SMSI (.ics) et Pack d&apos;audit ZIP + PDF
+                Typst scellés SHA-256.
               </p>
             </article>
           </div>
@@ -164,8 +171,9 @@ export function AlabasterCurtain() {
                 SOUVERAINETÉ &amp; SECURITY BY DESIGN
               </div>
               <strong style={{ fontSize: '1.15rem', fontWeight: 500 }}>
-                Déploiement auto-hébergé (on-premise ou cloud privé), relais SMTP d'entreprise,
-                isolation PostgreSQL RLS stricte (sans BYPASSRLS) et journal d'audit append-only.
+                Auto-hébergé en un script (./install.sh et ./upgrade.sh pour Docker, Podman et
+                Kubernetes), SSO OIDC (Entra ID, Keycloak, Okta), API REST v1, Webhooks HMAC-SHA256,
+                stockage S3/MinIO et isolation PostgreSQL RLS stricte.
               </strong>
             </div>
             <a

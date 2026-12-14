@@ -23,7 +23,7 @@ const BEATS: BeatMeta[] = [
     label: 'Cockpit',
     kicker: '01 / POSTURE EN TEMPS RÉEL',
     title: 'Un cockpit souverain. Zéro bruit parasite.',
-    body: "Jauge de conformité multi-référentiels, exposition aux risques et triage des priorités réunis sur un écran unique, en mode sombre Nocturnal Ink ou clair Alabaster.",
+    body: "Jauge de conformité sur 10 référentiels, exposition aux risques, calendrier SMSI (.ics) et triage des priorités réunis sur un écran unique, en mode sombre Nocturnal Ink ou clair Alabaster.",
     route: 'toron.app / t / meridiane-logistics',
   },
   {
@@ -41,7 +41,7 @@ const BEATS: BeatMeta[] = [
     label: 'Mutualisation',
     kicker: '03 / CROSS-MAPPING NATIF',
     title: 'Prouvez une fois.',
-    body: "Un contrôle interne ou une preuve déposée au coffre irrigue simultanément ISO/IEC 27001:2022, NIS 2 / ReCyF, RGPD et ISO 9001.",
+    body: "Un contrôle interne, une politique approuvée (§7.5) ou une preuve déposée au coffre irrigue simultanément ISO 27001, NIS 2 / ReCyF, DORA, SecNumCloud, RGPD, SOC 2, HDS et ISO 9001.",
     route: 'toron.app / t / meridiane-logistics / referentiels',
   },
   {
@@ -50,7 +50,7 @@ const BEATS: BeatMeta[] = [
     label: 'NIS 2 & Audit',
     kicker: '04 / CHRONOLOGIE RÉGLEMENTAIRE',
     title: '24 h, 72 h, J+30 : chaque jalon tracé.',
-    body: "Dès la qualification d'un incident important, Toron arme les échéances ANSSI et CNIL en parallèle sur un journal d'audit immuable append-only.",
+    body: "Chronologie NIS 2 (24 h / 72 h / J+30), vulnérabilités & pentests (SLA CVSS), demandes RGPD DSAR 30 j et Pack d'audit ZIP scellé SHA-256 prêts devant l'auditeur.",
     route: 'toron.app / t / meridiane-logistics / incidents',
   },
 ];
@@ -70,37 +70,37 @@ const MICRO_FRAMEWORKS: MicroFramework[] = [
     id: 'iso27001',
     label: 'ISO 27001',
     metricLabel: 'Couverture',
-    metricValue: '87%',
-    sub: '118 exigences · 93 contrôles Annexe A · 3 contrôles mutualisés',
+    metricValue: '129 exig.',
+    sub: 'Clauses 4-10 + 93 contrôles Annexe A · SoA PDF scellée SHA-256',
     backdrop: '/toron/referentiels-dark.png',
     backdropAlt: 'Catalogue des référentiels actifs dans Toron',
   },
   {
     id: 'nis2',
-    label: 'NIS 2',
-    metricLabel: 'ReCyF v2.5',
-    metricValue: '152 moyens',
-    sub: '20 objectifs ANSSI · Entités Importantes & Essentielles',
+    label: 'NIS 2 & DORA',
+    metricLabel: 'ReCyF + DORA',
+    metricValue: '196 exig.',
+    sub: '172 exigences ReCyF v2.5 + 24 exigences DORA · SecNumCloud · SOC 2 · HDS',
     backdrop: '/toron/referentiels-dark.png',
-    backdropAlt: 'Référentiel Cyber France NIS 2 intégré dans Toron',
+    backdropAlt: 'Référentiels NIS 2 et DORA intégrés dans Toron',
   },
   {
     id: 'risques',
-    label: 'Risques G×V',
-    metricLabel: 'Matrice 4×4',
-    metricValue: '5 actifs',
-    sub: 'Cotation brute & nette · Acceptations formelles signées',
+    label: 'Risques & Vulns',
+    metricLabel: 'EBIOS + CVSS',
+    metricValue: 'SLA auto',
+    sub: 'Cotation G×V · Pentests & CVE (7j/30j/90j) · API REST /api/v1/*',
     backdrop: '/toron/risques-dark.png',
-    backdropAlt: 'Registre et matrice des risques dans Toron',
+    backdropAlt: 'Registre des risques et vulnérabilités dans Toron',
   },
   {
-    id: 'iso9001',
-    label: 'ISO 9001',
-    metricLabel: 'Socle QMS',
-    metricValue: '100% lié',
-    sub: 'Processus, non-conformités et revues sur la même base RLS',
+    id: 'rgpd',
+    label: 'RGPD & QMS',
+    metricLabel: 'Art. 30 · AIPD · DSAR',
+    metricValue: 'Pack ZIP',
+    sub: 'Registre, AIPD Art. 35, DSAR 30 j, ISO 9001/22301 et Pack audit scellé',
     backdrop: '/toron/dashboard-dark.png',
-    backdropAlt: 'Tableau de bord SMSI et QMS unifié dans Toron',
+    backdropAlt: 'Tableau de bord SMSI, RGPD et QMS unifié dans Toron',
   },
 ];
 
@@ -268,12 +268,12 @@ export function ToronProductShowcase() {
                 <p className="aww-body">{BEATS[0].body}</p>
                 <div className="aww-metric-row">
                   <div>
-                    <strong>87%</strong>
-                    <span>Conformité ISO 27001</span>
+                    <strong>10</strong>
+                    <span>Référentiels (468 exig.)</span>
                   </div>
                   <div>
-                    <strong>3</strong>
-                    <span>Contrôles mutualisés</span>
+                    <strong>API v1</strong>
+                    <span>Webhooks HMAC &amp; SSO</span>
                   </div>
                   <div>
                     <strong>RLS</strong>

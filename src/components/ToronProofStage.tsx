@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 type DemoTabId = 'mutualisation' | 'nis2' | 'sceau';
 
 const TABS: Array<{ id: DemoTabId; label: string }> = [
-  { id: 'mutualisation', label: '01 · Mutualisation (1 -> 4 normes)' },
+  { id: 'mutualisation', label: '01 · Mutualisation (1 -> 10 normes)' },
   { id: 'nis2', label: '02 · Chronologie NIS 2 (24h/72h/J+30)' },
   { id: 'sceau', label: '03 · Sceau SHA-256 & Poinçon' },
 ];

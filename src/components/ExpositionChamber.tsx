@@ -9,19 +9,19 @@ const STATEMENTS = [
     code: '01',
     solid: 'LES AUDITS',
     outline: 'SE DUPLIQUENT',
-    sub: 'ISO 27001, NIS 2 / ReCyF, RGPD et ISO 9001 demandent souvent les mêmes preuves dans quatre tableurs séparés.',
+    sub: 'ISO 27001, NIS 2 / ReCyF, DORA, SecNumCloud, SOC 2, RGPD et HDS demandent les mêmes preuves dans autant de tableurs éclatés.',
   },
   {
     code: '02',
     solid: 'PROUVEZ',
     outline: 'UNE FOIS',
-    sub: 'Dans Toron, un seul contrôle et une seule preuve couvrent nativement chaque référentiel applicable sans ressaisie.',
+    sub: 'Un contrôle, une preuve, une politique approuvée ou une vulnérabilité corrigée couvre nativement vos 10 référentiels et alimente votre calendrier SMSI.',
   },
   {
     code: '03',
     solid: 'SCELLÉ',
     outline: 'PAR PREUVE',
-    sub: 'Exports PDF Typst horodatés, empreinte SHA-256 vérifiable publiquement et isolation multi-tenant PostgreSQL RLS.',
+    sub: "Livrables PDF Typst et Pack d'audit ZIP scellés SHA-256, isolation PostgreSQL RLS, API REST v1, Webhooks HMAC et SSO OIDC auto-hébergés.",
   },
 ];
 
