@@ -95,12 +95,12 @@ const MICRO_FRAMEWORKS: MicroFramework[] = [
   },
   {
     id: 'rgpd',
-    label: 'RGPD & QMS',
-    metricLabel: 'Art. 30 · AIPD · DSAR',
-    metricValue: 'Pack ZIP',
-    sub: 'Registre, AIPD Art. 35, DSAR 30 j, ISO 9001/22301 et Pack audit scellé',
-    backdrop: '/toron/dashboard-dark.png',
-    backdropAlt: 'Tableau de bord SMSI, RGPD et QMS unifié dans Toron',
+    label: 'QMS & Studio',
+    metricLabel: 'ISO 9001 · 12 modèles',
+    metricValue: 'Studio A4',
+    sub: 'Cartographie SIPOC, CAPA 5-Pourquoi / CNQ, NPS, Studio documentaire & Pack ZIP',
+    backdrop: '/toron/studio-dark.png',
+    backdropAlt: 'Studio documentaire A4 et QMS ISO 9001 intégrés dans Toron',
   },
 ];
 
