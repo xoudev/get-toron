@@ -96,11 +96,11 @@ const MICRO_FRAMEWORKS: MicroFramework[] = [
   {
     id: 'rgpd',
     label: 'QMS & Studio',
-    metricLabel: 'ISO 9001 · 12 modèles',
+    metricLabel: 'Word · PDF · RBAC',
     metricValue: 'Studio A4',
-    sub: 'Cartographie SIPOC, CAPA 5-Pourquoi / CNQ, NPS, Studio documentaire & Pack ZIP',
+    sub: 'Studio TipTap (tableaux, logo entreprise, exports DOCX/PDF, diff versions, ACL) & QMS ISO 9001',
     backdrop: '/toron/studio-dark.png',
-    backdropAlt: 'Studio documentaire A4 et QMS ISO 9001 intégrés dans Toron',
+    backdropAlt: 'Studio documentaire niveau Word et QMS ISO 9001 intégrés dans Toron',
   },
 ];
 
