@@ -23,7 +23,7 @@ const BEATS: BeatMeta[] = [
     label: 'Cockpit',
     kicker: '01 / POSTURE EN TEMPS RÉEL',
     title: 'Un cockpit souverain. Zéro bruit parasite.',
-    body: "Jauge de conformité sur 10 référentiels, exposition aux risques, calendrier SMSI (.ics) et triage des priorités réunis sur un écran unique, en mode sombre Nocturnal Ink ou clair Alabaster.",
+    body: "Jauge de conformité sur 10 référentiels, analytique 12 mois multi-entités, calendrier SMSI (.ics), bilingue FR/EN et triage des priorités réunis sur un écran unique, en mode sombre Nocturnal Ink ou clair Alabaster.",
     route: 'toron.app / t / meridiane-logistics',
   },
   {
@@ -50,7 +50,7 @@ const BEATS: BeatMeta[] = [
     label: 'NIS 2 & Audit',
     kicker: '04 / CHRONOLOGIE RÉGLEMENTAIRE',
     title: '24 h, 72 h, J+30 : chaque jalon tracé.',
-    body: "Chronologie NIS 2 (24 h / 72 h / J+30), vulnérabilités & pentests (SLA CVSS), demandes RGPD DSAR 30 j et Pack d'audit ZIP scellé SHA-256 prêts devant l'auditeur.",
+    body: "Chronologie NIS 2 (24 h / 72 h / J+30), Data Room auditeur PBC, Trust Center public sous NDA, questionnaires sécurité auto-remplis, SCIM 2.0, OpenAPI 3.1 et Pack d'audit ZIP scellé SHA-256.",
     route: 'toron.app / t / meridiane-logistics / incidents',
   },
 ];
@@ -101,6 +101,24 @@ const MICRO_FRAMEWORKS: MicroFramework[] = [
     sub: 'Studio TipTap (tableaux, logo entreprise, exports DOCX/PDF, diff versions, ACL) & QMS ISO 9001',
     backdrop: '/toron/studio-dark.png',
     backdropAlt: 'Studio documentaire niveau Word et QMS ISO 9001 intégrés dans Toron',
+  },
+  {
+    id: 'trust',
+    label: 'Trust Center',
+    metricLabel: 'Portail + NDA',
+    metricValue: 'PDF + Q&A',
+    sub: 'Centre de confiance aux couleurs de votre société, signature NDA, questionnaires RFP auto-remplis & Data Room PBC',
+    backdrop: '/toron/trust-center-dark.png',
+    backdropAlt: 'Portail public Trust Center avec signature NDA dans Toron',
+  },
+  {
+    id: 'connecteurs',
+    label: 'Connecteurs',
+    metricLabel: 'TLS · DNS · SCIM',
+    metricValue: 'Continu',
+    sub: 'Sondes HTTPS/TLS, SPF/DMARC, GitHub, GitLab, Entra ID, preuves SHA-256 auto, SCIM 2.0, OpenAPI 3.1 & Helm Chart',
+    backdrop: '/toron/connecteurs-dark.png',
+    backdropAlt: 'Connecteurs de conformité continue et collecte automatique de preuves dans Toron',
   },
 ];
 
