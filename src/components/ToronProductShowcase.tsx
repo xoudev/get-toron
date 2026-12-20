@@ -20,10 +20,10 @@ const BEATS: BeatMeta[] = [
   {
     id: 'cockpit',
     num: '01',
-    label: 'Cockpit',
-    kicker: '01 / POSTURE EN TEMPS RÉEL',
-    title: 'Un cockpit souverain. Zéro bruit parasite.',
-    body: "Jauge sur 10 référentiels, analytique 12 mois multi-entités, rôles modulaires, calendrier SMSI (.ics), bilingue FR/EN intégral et guides interactifs réunis dans un cockpit sombre Nocturnal Ink ou clair Alabaster.",
+    label: 'Cockpit & Tori IA',
+    kicker: '01 / POSTURE EN TEMPS RÉEL & IA LOCALE',
+    title: 'Un cockpit souverain. Augmenté par Tori en local.',
+    body: "Jauge sur 10 référentiels, assistant IA local Tori sur Ollama (RAG filtré par RBAC, citations cliquables, zéro cloud), analytique 12 mois multi-entités, rôles modulaires et bilingue FR/EN en mode sombre Nocturnal Ink ou clair Alabaster.",
     route: 'toron.app / t / meridiane-logistics',
   },
   {
@@ -47,10 +47,10 @@ const BEATS: BeatMeta[] = [
   {
     id: 'nis2',
     num: '04',
-    label: 'NIS 2 & Audit',
-    kicker: '04 / CHRONOLOGIE RÉGLEMENTAIRE',
-    title: '24 h, 72 h, J+30 : chaque jalon tracé.',
-    body: "Chronologie NIS 2 (24 h / 72 h / J+30), Data Room auditeur PBC, Trust Center public sous NDA, questionnaires sécurité auto-remplis, SCIM 2.0, OpenAPI 3.1 et Pack d'audit ZIP scellé SHA-256.",
+    label: 'NIS 2 & Automatisations',
+    kicker: '04 / CHRONOLOGIE & AUTOMATISATIONS GRC',
+    title: '24 h, 72 h, J+30 : chaque jalon tracé et escaladé.',
+    body: "Chronologie NIS 2 (24 h / 72 h / J+30), règles Quand -> Alors avec alertes Slack / Teams / Mattermost sans doublon, revues d'accès UAR scellées SHA-256, Data Room auditeur PBC, Trust Center sous NDA et Pack d'audit ZIP.",
     route: 'toron.app / t / meridiane-logistics / incidents',
   },
 ];
@@ -67,58 +67,58 @@ interface MicroFramework {
 
 const MICRO_FRAMEWORKS: MicroFramework[] = [
   {
+    id: 'tori-ai',
+    label: 'Tori IA (RAG)',
+    metricLabel: 'Ollama local',
+    metricValue: '0 % Cloud',
+    sub: 'Assistant IA local qwen2.5:1.5b / Llama / Mistral · RAG souverain respectant strictement RBAC & ACL · citations directes · repli extractif sans GPU',
+    backdrop: '/toron/dashboard-dark.png',
+    backdropAlt: 'Assistant IA local Tori et tableau de bord souverain dans Toron',
+  },
+  {
+    id: 'eu-ai-act',
+    label: 'EU AI Act',
+    metricLabel: 'UE 2024/1689',
+    metricValue: 'ISO 42001',
+    sub: 'Registre des systèmes IA avec qualification auto (Art. 5, Annexe III, Art. 50, GPAI), checklist obligations (Doc Annexe IV, FRIA) & liaisons RGPD / tiers',
+    backdrop: '/toron/referentiels-dark.png',
+    backdropAlt: 'Gouvernance IA EU AI Act et ISO/IEC 42001 dans Toron',
+  },
+  {
+    id: 'uar',
+    label: 'Revues UAR',
+    metricLabel: 'A.5.18 · CC6.2',
+    metricValue: 'SHA-256',
+    sub: "Revues d'accès utilisateurs (AD, Cloud, Toron) : import 1-clic ou CSV, décisions Maintenir / Réduire / Révoquer, actions P1 & preuve scellée SHA-256",
+    backdrop: '/toron/connecteurs-dark.png',
+    backdropAlt: "Campagnes de revues d'accès utilisateurs scellées SHA-256 dans Toron",
+  },
+  {
+    id: 'automatisations',
+    label: 'Automatisations',
+    metricLabel: 'Quand -> Alors',
+    metricValue: 'ChatOps',
+    sub: 'Règles GRC sans doublon (vulnérabilités critiques, preuves J-15, dérives connecteurs, NIS 2, UAR) · alertes natives Slack, Teams & Mattermost',
+    backdrop: '/toron/connecteurs-dark.png',
+    backdropAlt: 'Automatisations GRC et alertes Slack, Teams et Mattermost dans Toron',
+  },
+  {
     id: 'iso27001',
     label: 'ISO 27001',
     metricLabel: 'Couverture',
     metricValue: '129 exig.',
-    sub: 'Clauses 4-10 + 93 contrôles Annexe A · SoA PDF scellée SHA-256',
+    sub: 'Clauses 4-10 + 93 contrôles Annexe A · SoA PDF scellée SHA-256 · 172 exigences NIS 2 ReCyF v2.5 + DORA · SecNumCloud · SOC 2 · HDS',
     backdrop: '/toron/referentiels-dark.png',
     backdropAlt: 'Catalogue des référentiels actifs dans Toron',
-  },
-  {
-    id: 'nis2',
-    label: 'NIS 2 & DORA',
-    metricLabel: 'ReCyF + DORA',
-    metricValue: '196 exig.',
-    sub: '172 exigences ReCyF v2.5 + 24 exigences DORA · SecNumCloud · SOC 2 · HDS',
-    backdrop: '/toron/referentiels-dark.png',
-    backdropAlt: 'Référentiels NIS 2 et DORA intégrés dans Toron',
-  },
-  {
-    id: 'risques',
-    label: 'Risques & Vulns',
-    metricLabel: 'EBIOS + CVSS',
-    metricValue: 'SLA auto',
-    sub: 'Matrice 3×3 / 4×4 / 5×5 personnalisable par entreprise · EBIOS RM · Pentests & CVE (SLA auto) · API /api/v1/*',
-    backdrop: '/toron/risques-dark.png',
-    backdropAlt: 'Registre des risques et vulnérabilités dans Toron',
   },
   {
     id: 'rgpd',
     label: 'QMS & Studio',
     metricLabel: 'Word · PDF · RBAC',
     metricValue: 'Studio A4',
-    sub: 'Charte documentaire globale, Studio TipTap A4 (logo entreprise, exports DOCX/PDF unifiés, ACL) & QMS ISO 9001',
+    sub: 'Charte documentaire globale, Studio TipTap A4 (logo entreprise, exports DOCX/PDF unifiés, ACL), QMS ISO 9001 & Trust Center public sous NDA',
     backdrop: '/toron/studio-dark.png',
     backdropAlt: 'Studio documentaire niveau Word et QMS ISO 9001 intégrés dans Toron',
-  },
-  {
-    id: 'trust',
-    label: 'Trust Center',
-    metricLabel: 'Portail + NDA',
-    metricValue: 'PDF + Q&A',
-    sub: 'Trust Center sous NDA, 6 modèles questionnaires fournisseurs (lien public), RFP clients auto-remplis & Data Room PBC',
-    backdrop: '/toron/trust-center-dark.png',
-    backdropAlt: 'Portail public Trust Center avec signature NDA dans Toron',
-  },
-  {
-    id: 'connecteurs',
-    label: 'Connecteurs',
-    metricLabel: 'TLS · DNS · SCIM',
-    metricValue: 'Continu',
-    sub: 'Sondes HTTPS/TLS, DNS, GitHub, GitLab, Entra ID, visionneuse de preuves intégrée, SCIM 2.0, SSO OIDC RS256 & Helm Chart',
-    backdrop: '/toron/connecteurs-dark.png',
-    backdropAlt: 'Connecteurs de conformité continue et collecte automatique de preuves dans Toron',
   },
 ];
 
@@ -286,16 +286,16 @@ export function ToronProductShowcase() {
                 <p className="aww-body">{BEATS[0].body}</p>
                 <div className="aww-metric-row">
                   <div>
-                    <strong>10</strong>
-                    <span>Référentiels (468 exig.)</span>
+                    <strong>10+</strong>
+                    <span>Référentiels &amp; EU AI Act</span>
                   </div>
                   <div>
-                    <strong>API v1</strong>
-                    <span>Webhooks HMAC &amp; SSO</span>
+                    <strong>Tori IA</strong>
+                    <span>Ollama local &amp; RAG RBAC</span>
                   </div>
                   <div>
-                    <strong>RLS</strong>
-                    <span>Isolation PostgreSQL</span>
+                    <strong>SHA-256</strong>
+                    <span>Preuves UAR &amp; RLS strict</span>
                   </div>
                 </div>
               </div>

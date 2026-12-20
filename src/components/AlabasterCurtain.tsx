@@ -8,6 +8,10 @@ const COL_STAGGERS = [0.0, 0.16, 0.06, 0.24, 0.1, 0.2, 0.04];
 
 const MARQUEE_ITEMS = [
   'ISO/IEC 27001:2022',
+  'TORI · IA LOCALE OLLAMA & RAG',
+  'EU AI ACT 2024/1689 · ISO/IEC 42001',
+  'REVUES D’ACCÈS UAR · SHA-256',
+  'AUTOMATISATIONS SLACK · TEAMS · MATTERMOST',
   'NIS 2 · RECYF V2.5',
   'DORA',
   'SECNUMCLOUD 3.2',
@@ -16,11 +20,41 @@ const MARQUEE_ITEMS = [
   'ISO 9001 · 22301 · 27701',
   'EBIOS RM GUIDÉ',
   'VULNÉRABILITÉS & SLA CVSS',
-  'CALENDRIER SMSI .ICS',
   'PACK AUDIT ZIP SHA-256',
   'API REST V1 · WEBHOOKS HMAC',
   'SSO OIDC · S3 / MINIO',
   'DOCKER · PODMAN · KUBERNETES',
+];
+
+const SOVEREIGN_DIFFERENTIATORS = [
+  {
+    code: '01 / IA LOCALE & RAG SOUVERAIN',
+    title: 'Tori : assistant IA local sur Ollama',
+    spec: 'QWEN2.5:1.5B · LLAMA · MISTRAL · 0 % CLOUD',
+    body: "Interroge vos politiques, risques, contrôles, preuves et la documentation Toron directement sur votre infrastructure via Ollama local. Zéro exfiltration cloud, filtrage strict des droits RBAC/ACL avant indexation et citations cliquables vers chaque objet.",
+    featured: true,
+  },
+  {
+    code: '02 / REVUES D’ACCÈS UTILISATEURS (UAR)',
+    title: 'Campagnes d’habilitations scellées SHA-256',
+    spec: 'ISO 27001 A.5.18 · SOC 2 CC6.2 · IMPORT CSV / 1-CLIC',
+    body: "Lancez vos revues périodiques d’accès (Active Directory, Cloud, production, Toron), tranchez chaque compte privilégié (Maintenir, Réduire, Révoquer), créez les actions P1 associées et archivez un rapport d’audit SHA-256 infalsifiable au coffre.",
+    featured: false,
+  },
+  {
+    code: '03 / GOUVERNANCE IA RÉGLEMENTAIRE',
+    title: 'Registre EU AI Act & ISO/IEC 42001',
+    spec: 'RÈGLEMENT UE 2024/1689 · ART. 5 · ANNEXE III · FRIA',
+    body: "Recensez tous les usages IA internes, SaaS et modèles locaux. Qualification automatique du niveau de risque (Interdit, Haut risque, GPAI, Limité, Minimal), checklist des obligations légales (Doc Annexe IV, FRIA, transparence Art. 50) et liaisons RGPD / fournisseurs.",
+    featured: false,
+  },
+  {
+    code: '04 / AUTOMATISATIONS GRC & CHATOPS',
+    title: 'Règles Quand -> Alors sans doublon',
+    spec: 'SLACK · MICROSOFT TEAMS · MATTERMOST · WEBHOOKS',
+    body: "Exécutez des règles métier sur l’état réel de votre SMSI : escalade P1 sur vulnérabilité critique, relance des preuves à J-15, dérive de connecteur, incident NIS 2 ou révocation UAR, avec cartes formatées Slack, Teams et Mattermost et protection anti-doublon.",
+    featured: false,
+  },
 ];
 
 export function AlabasterCurtain() {
@@ -165,15 +199,45 @@ export function AlabasterCurtain() {
             </article>
           </div>
 
+          <div className="alabaster-diff-section">
+            <div className="alabaster-diff-head">
+              <div>
+                <div className="alabaster-kicker" style={{ marginBottom: '0.5rem' }}>
+                  NOUVELLE SUITE SOUVERAINE · ZÉRO CLOUD EXTERNE
+                </div>
+                <h3 className="alabaster-diff-heading">
+                  IA locale, revues d&apos;accès, EU AI Act et automatisations GRC natifs.
+                </h3>
+              </div>
+              <span className="alabaster-diff-badge">4 MODULES INTÉGRÉS AU SOCLE RLS</span>
+            </div>
+
+            <div className="alabaster-diff-grid">
+              {SOVEREIGN_DIFFERENTIATORS.map((card) => (
+                <article
+                  key={card.code}
+                  className={`alabaster-diff-card ${card.featured ? 'is-featured' : ''}`}
+                >
+                  <div>
+                    <div className="alabaster-diff-code">{card.code}</div>
+                    <h4 className="alabaster-diff-title">{card.title}</h4>
+                  </div>
+                  <p className="alabaster-diff-body">{card.body}</p>
+                  <div className="alabaster-diff-spec">{card.spec}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+
           <div className="alabaster-wide-band">
             <div>
               <div className="alabaster-kicker" style={{ marginBottom: '0.45rem' }}>
                 SOUVERAINETÉ &amp; SECURITY BY DESIGN
               </div>
               <strong style={{ fontSize: '1.15rem', fontWeight: 500 }}>
-                Auto-hébergé en un script (./install.sh et ./upgrade.sh pour Docker, Podman et
-                Kubernetes), SSO OIDC (Entra ID, Keycloak, Okta), API REST v1, Webhooks HMAC-SHA256,
-                stockage S3/MinIO et isolation PostgreSQL RLS stricte.
+                Auto-hébergé en un script (./install.sh, ./upgrade.sh et profil Docker --profile ai
+                pour Ollama local), SSO OIDC (Entra ID, Keycloak, Okta), API REST v1, Webhooks
+                HMAC-SHA256, stockage S3/MinIO et isolation PostgreSQL RLS stricte.
               </strong>
             </div>
             <a

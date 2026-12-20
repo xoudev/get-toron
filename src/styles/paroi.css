@@ -1188,6 +1188,122 @@ textarea {
   color: var(--dark-muted);
 }
 
+.alabaster-diff-section {
+  margin-top: 1.5rem;
+}
+
+.alabaster-diff-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 1.15rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--light-border);
+}
+
+.alabaster-diff-heading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--light-ink);
+  max-width: 34ch;
+}
+
+.alabaster-diff-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  background: var(--light-ink);
+  color: var(--volt);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.alabaster-diff-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .alabaster-diff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.alabaster-diff-card {
+  padding: clamp(1.25rem, 2.4vw, 1.85rem);
+  border-radius: 16px;
+  background: var(--light-surface);
+  border: 1px solid var(--light-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.alabaster-diff-card.is-featured {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-color: rgba(216, 255, 62, 0.35);
+}
+
+.alabaster-diff-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--light-muted);
+  margin-bottom: 0.45rem;
+}
+
+.alabaster-diff-card.is-featured .alabaster-diff-code {
+  color: var(--volt);
+}
+
+.alabaster-diff-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.alabaster-diff-body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.54;
+  color: var(--light-muted);
+}
+
+.alabaster-diff-card.is-featured .alabaster-diff-body {
+  color: var(--dark-muted);
+}
+
+.alabaster-diff-spec {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--light-border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--light-ink);
+}
+
+.alabaster-diff-card.is-featured .alabaster-diff-spec {
+  border-top-color: var(--dark-border);
+  color: var(--volt);
+}
+
 .alabaster-wide-band {
   margin-top: 1.25rem;
   padding: clamp(1.5rem, 3vw, 2.5rem);
@@ -2361,6 +2477,20 @@ textarea {
 
 .paroi-status.is-safe {
   border-color: var(--verified);
+}
+
+.aiact-obl-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  color: var(--dark-ink);
+}
+
+.aiact-obl-list li::marker {
+  color: var(--volt);
 }
 
 .paroi-code {

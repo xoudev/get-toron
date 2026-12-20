@@ -152,8 +152,9 @@ export function App() {
               <div className="hero-right-copy">
                 <p>
                   Toron unifie 10 référentiels (ISO/IEC 27001:2022, NIS 2 / ReCyF, DORA, SecNumCloud,
-                  RGPD, SOC 2, HDS, ISO 9001/22301/27701) autour d&apos;un socle unique : contrôles,
-                  EBIOS RM, QMS ISO 9001, Studio documentaire A4, vulnérabilités SLA, Pack d&apos;audit ZIP SHA-256 et SSO OIDC.
+                  RGPD, SOC 2, HDS, ISO 9001/22301/27701) et ajoute l&apos;assistant IA local Tori
+                  (Ollama + RAG souverain), les revues d&apos;accès UAR SHA-256, la gouvernance EU AI
+                  Act (2024/1689) et les automatisations Slack / Teams / Mattermost.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
                   <a
@@ -182,7 +183,7 @@ export function App() {
             </div>
 
             <div className="hero-bottom-cue">
-              <span>10 RÉFÉRENTIELS · EBIOS RM · VULNÉRABILITÉS SLA · PACK ZIP SHA-256 · API &amp; SSO OIDC</span>
+              <span>10 RÉFÉRENTIELS · IA LOCALE TORI (OLLAMA RAG) · EU AI ACT · REVUES UAR · AUTOMATISATIONS SLACK/TEAMS · SHA-256</span>
               <span>DÉFILER POUR EXPLORER</span>
             </div>
           </div>

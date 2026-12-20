@@ -21,7 +21,7 @@ const STATEMENTS = [
     code: '03',
     solid: 'SCELLÉ',
     outline: 'PAR PREUVE',
-    sub: "Livrables PDF Typst et Pack d'audit ZIP scellés SHA-256, isolation PostgreSQL RLS, API REST v1, Webhooks HMAC et SSO OIDC auto-hébergés.",
+    sub: "IA locale Tori sur Ollama (RAG RBAC, 0 % cloud), revues d'accès UAR scellées SHA-256, registre EU AI Act 2024/1689, automatisations Slack/Teams/Mattermost et isolation PostgreSQL RLS.",
   },
 ];
 
@@ -195,16 +195,16 @@ export function ExpositionChamber() {
         <div ref={glowRef} className="chamber-ambient-glow" aria-hidden="true" />
 
         <span className="drift-note" style={{ top: '14%', left: '6%' }} aria-hidden="true">
-          ISO/IEC 27001:2022 // A.8.24
+          ISO/IEC 27001 // A.5.18 &amp; A.8.24
         </span>
         <span className="drift-note" style={{ top: '20%', right: '7%' }} aria-hidden="true">
-          NIS 2 // 24H · 72H · J+30
+          OLLAMA // TORI RAG LOCAL
         </span>
         <span className="drift-note" style={{ bottom: '20%', left: '7%' }} aria-hidden="true">
-          POSTGRESQL RLS // NO BYPASSRLS
+          EU AI ACT // 2024/1689 &amp; ISO 42001
         </span>
         <span className="drift-note" style={{ bottom: '16%', right: '6%' }} aria-hidden="true">
-          TYPST PDF // SHA-256 SEALED
+          POSTGRESQL RLS // SHA-256 SEALED
         </span>
 
         <div ref={frameRef} className="viewfinder-frame">

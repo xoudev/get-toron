@@ -5,12 +5,13 @@ import { ToronPoinconSeal } from './ToronMarks';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type DemoTabId = 'mutualisation' | 'nis2' | 'sceau';
+type DemoTabId = 'mutualisation' | 'nis2' | 'sceau' | 'aiact';
 
 const TABS: Array<{ id: DemoTabId; label: string }> = [
   { id: 'mutualisation', label: '01 · Mutualisation (1 -> 10 normes)' },
   { id: 'nis2', label: '02 · Chronologie NIS 2 (24h/72h/J+30)' },
   { id: 'sceau', label: '03 · Sceau SHA-256 & Poinçon' },
+  { id: 'aiact', label: '04 · Qualification EU AI Act (2024/1689)' },
 ];
 
 interface ControlMapping {
@@ -34,9 +35,9 @@ const TORON_CONTROLS: ControlMapping[] = [
   },
   {
     id: 'auth',
-    name: 'MFA obligatoire & RBAC côté serveur',
-    evidence: 'Export IdP + revue trimestrielle des comptes',
-    iso27001: 'A.8.5',
+    name: 'MFA obligatoire, RBAC & revue d’accès UAR',
+    evidence: 'Export IdP + campagne UAR trimestrielle scellée SHA-256',
+    iso27001: 'A.5.18 · A.8.5',
     nis2: 'Art. 21.2.j',
     rgpd: 'Art. 32.1.b',
     iso9001: '7.1.3',
@@ -473,6 +474,197 @@ function SealVerifierDemo() {
   );
 }
 
+/* ==========================================================================
+   DEMO 04: LIVE EU AI ACT (REG. 2024/1689) & ISO/IEC 42001 QUALIFIER
+   ========================================================================== */
+type AiActRiskLevel = 'interdit' | 'haut_risque' | 'gpai' | 'limite' | 'minimal';
+
+interface AiActDomainSpec {
+  key: string;
+  label: string;
+  level: AiActRiskLevel;
+  tierLabel: string;
+  basis: string;
+  obligations: string[];
+}
+
+const AI_ACT_DOMAINS: AiActDomainSpec[] = [
+  {
+    key: 'rh_recrutement',
+    label: 'RH, tri de CV ou évaluation des salariés',
+    level: 'haut_risque',
+    tierLabel: 'HAUT RISQUE (ANNEXE III)',
+    basis: 'Annexe III EU AI Act : système à haut risque soumis à supervision humaine, documentation Annexe IV et FRIA.',
+    obligations: [
+      'Système de gestion des risques IA continu (Art. 9)',
+      'Gouvernance et qualité des jeux de données (Art. 10)',
+      'Documentation technique Annexe IV et journalisation automatique (Art. 11-12)',
+      'Supervision humaine effective et droit d’arrêt (Art. 14)',
+      'Analyse d’impact sur les droits fondamentaux FRIA (Art. 27)',
+    ],
+  },
+  {
+    key: 'biometrie',
+    label: 'Biométrie temps réel ou notation sociale',
+    level: 'interdit',
+    tierLabel: 'PRATIQUE INTERDITE (ART. 5)',
+    basis: 'Article 5 EU AI Act : pratique interdite dès février 2025, vérification juridique impérative.',
+    obligations: [
+      'Suspension immédiate ou réarchitecture obligatoire (Art. 5 EU AI Act)',
+      'Avis juridique DPO / Direction avant tout déploiement',
+    ],
+  },
+  {
+    key: 'chatbot_copilot',
+    label: 'Assistant IA interne / Tori (Ollama local + RAG)',
+    level: 'limite',
+    tierLabel: 'RISQUE LIMITÉ (TRANSPARENCE ART. 50)',
+    basis: 'Article 50 EU AI Act : obligation de transparence envers les utilisateurs finaux.',
+    obligations: [
+      'Informer clairement les utilisateurs qu’ils interagissent avec une IA (Art. 50)',
+      'Marquer les contenus générés ou synthétisés par IA',
+      'Maîtrise des données et zéro exfiltration cloud (Ollama local + RBAC)',
+    ],
+  },
+  {
+    key: 'gpai_modele',
+    label: 'Modèle d’IA à usage général (LLM / Fondation)',
+    level: 'gpai',
+    tierLabel: 'MODÈLE GPAI (ART. 53)',
+    basis: 'Article 53 EU AI Act : documentation modèle, politique droit d’auteur et résumé des données d’entraînement.',
+    obligations: [
+      'Documentation technique du modèle et politique droit d’auteur (Art. 53)',
+      'Évaluation des risques systémiques et tests adversariaux si seuil atteint (Art. 55)',
+    ],
+  },
+  {
+    key: 'productivite',
+    label: 'Tri documentaire ou recherche interne',
+    level: 'minimal',
+    tierLabel: 'RISQUE MINIMAL (ISO/IEC 42001)',
+    basis: 'Risque minimal : bonnes pratiques volontaires et sensibilisation Art. 4 à la maîtrise de l’IA.',
+    obligations: [
+      'Sensibilisation des équipes aux usages autorisés (Art. 4 maîtrise de l’IA)',
+      'Inventaire dans le registre ISO/IEC 42001 et revue périodique',
+    ],
+  },
+];
+
+function EuAiActDemo() {
+  const [domainKey, setDomainKey] = useState('rh_recrutement');
+  const [usesPersonalData, setUsesPersonalData] = useState(true);
+
+  const selected = useMemo(
+    () => AI_ACT_DOMAINS.find((d) => d.key === domainKey) ?? AI_ACT_DOMAINS[0],
+    [domainKey]
+  );
+
+  const obligations = useMemo(() => {
+    const base = [...selected.obligations];
+    if (usesPersonalData) {
+      base.push('Liaison registre RGPD Art. 30 et analyse d’impact AIPD Art. 35');
+    }
+    return base;
+  }, [selected, usesPersonalData]);
+
+  const statusTone =
+    selected.level === 'interdit' || selected.level === 'haut_risque'
+      ? 'is-fault'
+      : selected.level === 'minimal'
+      ? 'is-safe'
+      : '';
+
+  return (
+    <div>
+      <div className="proof-toolbar">
+        <button
+          type="button"
+          className={`paroi-btn ${usesPersonalData ? 'is-volt' : ''}`}
+          aria-pressed={usesPersonalData}
+          onClick={() => setUsesPersonalData((v) => !v)}
+        >
+          {usesPersonalData ? '✓ Traite des données personnelles (RGPD)' : '+ Ajouter traitement RGPD'}
+        </button>
+        <button
+          type="button"
+          className="paroi-btn"
+          onClick={() => {
+            setDomainKey('chatbot_copilot');
+            setUsesPersonalData(false);
+          }}
+        >
+          Tester le cas Tori (Ollama local)
+        </button>
+      </div>
+
+      <div className="proof-split">
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+          <span className="alabaster-kicker" style={{ color: 'var(--dark-muted)', marginBottom: '0.2rem' }}>
+            DOMAINE D&apos;USAGE IA À QUALIFIER (MOTEUR TORON EU AI ACT)
+          </span>
+          {AI_ACT_DOMAINS.map((dom) => {
+            const active = dom.key === domainKey;
+            return (
+              <button
+                key={dom.key}
+                type="button"
+                className={`control-toggle-row ${active ? 'is-proven' : ''}`}
+                aria-pressed={active}
+                onClick={() => setDomainKey(dom.key)}
+              >
+                <span className="control-check" aria-hidden="true">
+                  {active ? '✓' : '+'}
+                </span>
+                <span className="control-main">
+                  <strong>{dom.label}</strong>
+                  <span className="control-ev">{dom.tierLabel}</span>
+                </span>
+                <span className="control-state">{active ? 'ACTIF' : 'TESTER'}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }} aria-live="polite">
+          <span className="alabaster-kicker" style={{ color: 'var(--dark-muted)', marginBottom: '0.2rem' }}>
+            QUALIFICATION RÉGLEMENTAIRE &amp; OBLIGATIONS GÉNÉRÉES ({obligations.length})
+          </span>
+
+          <div className={`paroi-status ${statusTone}`}>
+            <span
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                color:
+                  selected.level === 'interdit' || selected.level === 'haut_risque'
+                    ? 'var(--fault)'
+                    : selected.level === 'minimal'
+                    ? 'var(--verified)'
+                    : 'var(--volt)',
+              }}
+            >
+              RÈGLEMENT UE 2024/1689 · ISO/IEC 42001
+            </span>
+            <strong>{selected.tierLabel}</strong>
+            <span style={{ color: 'var(--dark-muted)', fontSize: '0.86rem' }}>{selected.basis}</span>
+          </div>
+
+          <div className="paroi-status">
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--volt)' }}>
+              CHECKLIST D&apos;OBLIGATIONS APPLICABLES
+            </span>
+            <ul className="aiact-obl-list">
+              {obligations.map((obl) => (
+                <li key={obl}>{obl}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ToronProofStage() {
   const shutterTrackRef = useRef<HTMLDivElement>(null);
   const bladeRefs = useRef<Array<HTMLDivElement | null>>([]);
@@ -545,8 +737,8 @@ export function ToronProofStage() {
               Tester le moteur Toron en direct.
             </h2>
             <p className="aperture-sub">
-              Mutualisation multi-référentiels, calcul légal NIS 2 et vérification cryptographique
-              SHA-256 réelle exécutée dans votre navigateur.
+              Mutualisation multi-référentiels, calcul légal NIS 2, vérification cryptographique
+              SHA-256 réelle et qualification EU AI Act (2024/1689) exécutés dans votre navigateur.
             </p>
           </div>
 
@@ -595,6 +787,7 @@ export function ToronProofStage() {
           {tab === 'mutualisation' && <MutualisationDemo />}
           {tab === 'nis2' && <Nis2TimelineDemo />}
           {tab === 'sceau' && <SealVerifierDemo />}
+          {tab === 'aiact' && <EuAiActDemo />}
         </div>
       </div>
     </section>

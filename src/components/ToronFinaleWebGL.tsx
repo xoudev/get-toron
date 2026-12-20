@@ -216,9 +216,9 @@ export function ToronFinaleWebGL() {
                   fontSize: '1rem',
                 }}
               >
-                Déployez Toron sur votre infrastructure avec ./install.sh (Docker Compose, Podman ou
-                Kubernetes / k3s), maintenez-le sans redéploiement via ./upgrade.sh et connectez-le
-                à votre SSO OIDC, SIEM ou CI/CD.
+                Déployez Toron sur votre infrastructure avec ./install.sh (Docker Compose avec
+                profil IA Ollama local, Podman ou Kubernetes / k3s), maintenez-le via ./upgrade.sh
+                et connectez-le à votre SSO OIDC, Slack, Teams, Mattermost ou SIEM.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <a
@@ -245,9 +245,9 @@ export function ToronFinaleWebGL() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <strong>STACK &amp; INVARIANTS TORON</strong>
-              <span>./install.sh · ./upgrade.sh · Docker / Podman / K8s · PostgreSQL RLS · S3/MinIO</span>
-              <span>SSO OIDC · API REST v1 · Webhooks HMAC · Pack Audit ZIP &amp; Typst SHA-256</span>
-              <span>ISO 27001 · NIS 2 · DORA · SecNumCloud · RGPD · SOC 2 · HDS · ISO 9001/22301/27701</span>
+              <span>Tori IA locale (Ollama + RAG RBAC) · EU AI Act 2024/1689 &amp; ISO/IEC 42001</span>
+              <span>Revues d&apos;accès UAR SHA-256 · Automatisations Slack / Teams / Mattermost</span>
+              <span>./install.sh · Docker / Podman / K8s · PostgreSQL RLS · SSO OIDC · Pack Audit ZIP</span>
             </div>
           </div>
         </div>
