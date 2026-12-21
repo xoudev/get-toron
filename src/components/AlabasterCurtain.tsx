@@ -9,9 +9,11 @@ const COL_STAGGERS = [0.0, 0.16, 0.06, 0.24, 0.1, 0.2, 0.04];
 const MARQUEE_ITEMS = [
   'ISO/IEC 27001:2022',
   'TORI · IA LOCALE QWEN2.5:3B & RAG',
+  'DOCUMENT STUDIO V2 · A4 · PDF VECTORIEL & DOCX 1:1',
   'SYNC CMDB · GITHUB · GITLAB · ENTRA ID · GLPI · IAC',
   'WORKFLOWS VISUELS QUAND -> SI -> ALORS',
   'TICKETING JIRA · GITHUB ISSUES · LINEAR',
+  'CLAMAV FAIL-CLOSED · PREUVES SHA-256',
   'EU AI ACT 2024/1689 · ISO/IEC 42001',
   'REVUES D’ACCÈS UAR · SHA-256',
   'NIS 2 · RECYF V2.5',
@@ -195,8 +197,8 @@ export function AlabasterCurtain() {
               </div>
               <p className="slab-desc">
                 Chronologie NIS 2, EBIOS RM, suivi des pentests &amp; vulnérabilités (SLA CVSS),
-                approbation documentaire §7.5, calendrier SMSI (.ics) et Pack d&apos;audit ZIP + PDF
-                Typst scellés SHA-256.
+                Document Studio v2 (éditeur A4, menu Slash /, Callouts, exports PDF vectoriel IBM
+                Plex &amp; Word .docx 1:1), approbation §7.5 et Pack d&apos;audit ZIP scellé SHA-256.
               </p>
             </article>
           </div>
@@ -238,8 +240,9 @@ export function AlabasterCurtain() {
               </div>
               <strong style={{ fontSize: '1.15rem', fontWeight: 500 }}>
                 Auto-hébergé en un script (./install.sh, ./upgrade.sh et profil Docker --profile ai
-                pour Ollama local), SSO OIDC (Entra ID, Keycloak, Okta), API REST v1, Webhooks
-                HMAC-SHA256, stockage S3/MinIO et isolation PostgreSQL RLS stricte.
+                pour Ollama local), SSO OIDC (Entra ID, Keycloak, Okta), scan antivirus ClamAV
+                fail-closed sur les preuves, API REST v1, Webhooks HMAC-SHA256, stockage S3/MinIO
+                et isolation PostgreSQL RLS stricte.
               </strong>
             </div>
             <a

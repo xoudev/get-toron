@@ -41,7 +41,7 @@ const BEATS: BeatMeta[] = [
     label: 'Mutualisation',
     kicker: '03 / CROSS-MAPPING NATIF',
     title: 'Prouvez une fois.',
-    body: "Un contrôle interne, une politique approuvée (§7.5) ou une preuve déposée au coffre irrigue simultanément ISO 27001, NIS 2 / ReCyF, DORA, SecNumCloud, RGPD, SOC 2, HDS et ISO 9001.",
+    body: "Un contrôle interne, une politique rédigée dans Document Studio v2 (§7.5, exports PDF vectoriel IBM Plex & DOCX 1:1) ou une preuve vérifiée par ClamAV fail-closed irrigue simultanément ISO 27001, NIS 2 / ReCyF, DORA, SecNumCloud, RGPD, SOC 2, HDS et ISO 9001.",
     route: 'toron.app / t / meridiane-logistics / referentiels',
   },
   {
@@ -112,13 +112,13 @@ const MICRO_FRAMEWORKS: MicroFramework[] = [
     backdropAlt: "Campagnes de revues d'accès utilisateurs scellées SHA-256 dans Toron",
   },
   {
-    id: 'rgpd',
-    label: 'ISO 27001 & Studio',
-    metricLabel: '10 normes · A4',
-    metricValue: '468 exig.',
-    sub: 'ISO 27001, NIS 2 ReCyF, DORA, SecNumCloud, SOC 2, HDS, RGPD & QMS ISO 9001 · Studio TipTap A4 unifié DOCX/PDF · Trust Center public sous NDA',
+    id: 'studio-v2',
+    label: 'Studio v2 A4',
+    metricLabel: 'PDF IBM Plex · DOCX',
+    metricValue: 'Parité 1:1',
+    sub: 'Document Studio v2 : éditeur A4 unifié avec menu Slash (/), Callouts, exports vectoriels PDF (polices IBM Plex embarquées) & Word .docx à parité 1-to-1 · 10 normes (468 exig.) & ClamAV fail-closed',
     backdrop: '/toron/studio-dark.png',
-    backdropAlt: 'Studio documentaire niveau Word et catalogue des référentiels dans Toron',
+    backdropAlt: 'Document Studio v2 A4 unifié avec exports PDF vectoriel et DOCX dans Toron',
   },
 ];
 

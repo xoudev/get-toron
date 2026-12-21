@@ -153,9 +153,9 @@ export function App() {
                 <p>
                   Toron unifie 10 référentiels (ISO/IEC 27001:2022, NIS 2 / ReCyF, DORA, SecNumCloud,
                   RGPD, SOC 2, HDS, ISO 9001/22301/27701) avec l&apos;assistant IA local Tori
-                  (Ollama qwen2.5:3b + RAG), la découverte auto &amp; sync CMDB (GitHub, GitLab,
-                  Entra ID, GLPI, Docker/K8s/Terraform), les workflows visuels QUAND -&gt; SI -&gt; ALORS
-                  et l&apos;intégration native Jira / GitHub Issues / Linear.
+                  (Ollama qwen2.5:3b + RAG), Document Studio v2 (éditeur A4, menu Slash / et exports
+                  PDF vectoriel IBM Plex &amp; DOCX 1:1), la sync CMDB &amp; IaC, les workflows
+                  visuels QUAND -&gt; SI -&gt; ALORS, Jira / GitHub / Linear et ClamAV fail-closed.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
                   <a
@@ -184,7 +184,7 @@ export function App() {
             </div>
 
             <div className="hero-bottom-cue">
-              <span>10 RÉFÉRENTIELS · TORI IA LOCALE (QWEN2.5:3B) · SYNC CMDB &amp; IAC · WORKFLOWS QUAND -&gt; SI -&gt; ALORS · JIRA / GITHUB / LINEAR</span>
+              <span>10 RÉFÉRENTIELS · TORI IA (QWEN2.5:3B) · STUDIO V2 A4 PDF/DOCX · SYNC CMDB &amp; IAC · WORKFLOWS · CLAMAV FAIL-CLOSED</span>
               <span>DÉFILER POUR EXPLORER</span>
             </div>
           </div>

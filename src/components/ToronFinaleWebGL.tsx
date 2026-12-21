@@ -246,8 +246,8 @@ export function ToronFinaleWebGL() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <strong>STACK &amp; INVARIANTS TORON</strong>
               <span>Tori IA locale (Ollama qwen2.5:3b + RAG RBAC) · Sync CMDB &amp; IaC (GitHub, Entra, GLPI, K8s)</span>
-              <span>Workflows QUAND -&gt; SI -&gt; ALORS · Ticketing Jira / GitHub / Linear · EU AI Act · UAR SHA-256</span>
-              <span>./install.sh · Docker / Podman / K8s · PostgreSQL RLS · SSO OIDC · Pack Audit ZIP</span>
+              <span>Document Studio v2 (A4, Slash /, PDF vectoriel IBM Plex &amp; DOCX 1:1) · ClamAV fail-closed</span>
+              <span>Workflows QUAND -&gt; SI -&gt; ALORS · Jira / GitHub / Linear · EU AI Act · UAR SHA-256 · PostgreSQL RLS</span>
             </div>
           </div>
         </div>
