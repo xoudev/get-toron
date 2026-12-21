@@ -21,7 +21,7 @@ const STATEMENTS = [
     code: '03',
     solid: 'SCELLÉ',
     outline: 'PAR PREUVE',
-    sub: "IA locale Tori sur Ollama (RAG RBAC, 0 % cloud), revues d'accès UAR scellées SHA-256, registre EU AI Act 2024/1689, automatisations Slack/Teams/Mattermost et isolation PostgreSQL RLS.",
+    sub: "IA locale Tori (Ollama qwen2.5:3b + RAG RBAC), découverte auto & sync CMDB (GitHub, Entra ID, GLPI, Docker/K8s/Terraform), workflows visuels QUAND -> SI -> ALORS, ticketing Jira / GitHub / Linear et preuves SHA-256.",
   },
 ];
 
@@ -198,7 +198,7 @@ export function ExpositionChamber() {
           ISO/IEC 27001 // A.5.18 &amp; A.8.24
         </span>
         <span className="drift-note" style={{ top: '20%', right: '7%' }} aria-hidden="true">
-          OLLAMA // TORI RAG LOCAL
+          OLLAMA // TORI QWEN2.5:3B RAG
         </span>
         <span className="drift-note" style={{ bottom: '20%', left: '7%' }} aria-hidden="true">
           EU AI ACT // 2024/1689 &amp; ISO 42001

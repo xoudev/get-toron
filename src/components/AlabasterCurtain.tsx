@@ -8,10 +8,12 @@ const COL_STAGGERS = [0.0, 0.16, 0.06, 0.24, 0.1, 0.2, 0.04];
 
 const MARQUEE_ITEMS = [
   'ISO/IEC 27001:2022',
-  'TORI · IA LOCALE OLLAMA & RAG',
+  'TORI · IA LOCALE QWEN2.5:3B & RAG',
+  'SYNC CMDB · GITHUB · GITLAB · ENTRA ID · GLPI · IAC',
+  'WORKFLOWS VISUELS QUAND -> SI -> ALORS',
+  'TICKETING JIRA · GITHUB ISSUES · LINEAR',
   'EU AI ACT 2024/1689 · ISO/IEC 42001',
   'REVUES D’ACCÈS UAR · SHA-256',
-  'AUTOMATISATIONS SLACK · TEAMS · MATTERMOST',
   'NIS 2 · RECYF V2.5',
   'DORA',
   'SECNUMCLOUD 3.2',
@@ -29,30 +31,30 @@ const MARQUEE_ITEMS = [
 const SOVEREIGN_DIFFERENTIATORS = [
   {
     code: '01 / IA LOCALE & RAG SOUVERAIN',
-    title: 'Tori : assistant IA local sur Ollama',
-    spec: 'QWEN2.5:1.5B · LLAMA · MISTRAL · 0 % CLOUD',
-    body: "Interroge vos politiques, risques, contrôles, preuves et la documentation Toron directement sur votre infrastructure via Ollama local. Zéro exfiltration cloud, filtrage strict des droits RBAC/ACL avant indexation et citations cliquables vers chaque objet.",
+    title: 'Tori : assistant IA local sur Ollama qwen2.5:3b',
+    spec: 'QWEN2.5:3B · LLAMA · MISTRAL · 0 % CLOUD',
+    body: "Interroge vos politiques, risques, actions en retard, actifs et la documentation Toron directement sur votre infrastructure via Ollama local (qwen2.5:3b par défaut). Zéro exfiltration cloud, filtrage RBAC/ACL avant indexation et citations cliquables.",
     featured: true,
   },
   {
-    code: '02 / REVUES D’ACCÈS UTILISATEURS (UAR)',
-    title: 'Campagnes d’habilitations scellées SHA-256',
-    spec: 'ISO 27001 A.5.18 · SOC 2 CC6.2 · IMPORT CSV / 1-CLIC',
-    body: "Lancez vos revues périodiques d’accès (Active Directory, Cloud, production, Toron), tranchez chaque compte privilégié (Maintenir, Réduire, Révoquer), créez les actions P1 associées et archivez un rapport d’audit SHA-256 infalsifiable au coffre.",
+    code: '02 / DÉCOUVERTE AUTO & SYNC CMDB',
+    title: 'Inventaire d’actifs SI synchronisé en continu',
+    spec: 'GITHUB · GITLAB · ENTRA ID · GLPI · DOCKER / K8S / TERRAFORM',
+    body: "Connectez GitHub, GitLab, Microsoft Entra ID, Cloudflare, GLPI / iTop / NetBox / ServiceNow ou importez vos manifestes Docker Compose, Kubernetes et Terraform State (plus scan CT logs sans secret) avec déduplication et cotation DICP automatique.",
     featured: false,
   },
   {
-    code: '03 / GOUVERNANCE IA RÉGLEMENTAIRE',
-    title: 'Registre EU AI Act & ISO/IEC 42001',
-    spec: 'RÈGLEMENT UE 2024/1689 · ART. 5 · ANNEXE III · FRIA',
-    body: "Recensez tous les usages IA internes, SaaS et modèles locaux. Qualification automatique du niveau de risque (Interdit, Haut risque, GPAI, Limité, Minimal), checklist des obligations légales (Doc Annexe IV, FRIA, transparence Art. 50) et liaisons RGPD / fournisseurs.",
+    code: '03 / WORKFLOWS VISUELS QUAND -> SI -> ALORS',
+    title: 'Studio d’automatisation GRC multi-étapes & Dry-run',
+    spec: '8 DÉCLENCHEURS · CONDITIONS SI · 7 BLUEPRINTS · SLACK / TEAMS',
+    body: "Construisez visuellement vos chaînes QUAND -> SI -> ALORS façon Jira Automation / Power Automate : filtrez par CVSS, tier ou privilège, simulez en dry-run puis enchaînez Action P1, Ticket Jira, notification RSSI et alerte Slack, Teams ou Mattermost.",
     featured: false,
   },
   {
-    code: '04 / AUTOMATISATIONS GRC & CHATOPS',
-    title: 'Règles Quand -> Alors sans doublon',
-    spec: 'SLACK · MICROSOFT TEAMS · MATTERMOST · WEBHOOKS',
-    body: "Exécutez des règles métier sur l’état réel de votre SMSI : escalade P1 sur vulnérabilité critique, relance des preuves à J-15, dérive de connecteur, incident NIS 2 ou révocation UAR, avec cartes formatées Slack, Teams et Mattermost et protection anti-doublon.",
+    code: '04 / TICKETING NATIF · EU AI ACT · UAR',
+    title: 'Jira / GitHub / Linear, EU AI Act & Revues UAR SHA-256',
+    spec: 'JIRA CLOUD/SERVER · GITHUB ISSUES · LINEAR · UE 2024/1689 · A.5.18',
+    body: "Créez et synchronisez vos tickets Jira, GitHub Issues ou Linear en 1 clic depuis le Plan d’action et les Workflows. Pilotez en parallèle votre registre EU AI Act (2024/1689 & ISO 42001) et vos campagnes UAR scellées SHA-256 au coffre.",
     featured: false,
   },
 ];
@@ -206,7 +208,7 @@ export function AlabasterCurtain() {
                   NOUVELLE SUITE SOUVERAINE · ZÉRO CLOUD EXTERNE
                 </div>
                 <h3 className="alabaster-diff-heading">
-                  IA locale, revues d&apos;accès, EU AI Act et automatisations GRC natifs.
+                  IA locale qwen2.5:3b, sync CMDB &amp; IaC, workflows visuels et ticketing Jira natifs.
                 </h3>
               </div>
               <span className="alabaster-diff-badge">4 MODULES INTÉGRÉS AU SOCLE RLS</span>

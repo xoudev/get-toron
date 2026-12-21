@@ -217,8 +217,8 @@ export function ToronFinaleWebGL() {
                 }}
               >
                 Déployez Toron sur votre infrastructure avec ./install.sh (Docker Compose avec
-                profil IA Ollama local, Podman ou Kubernetes / k3s), maintenez-le via ./upgrade.sh
-                et connectez-le à votre SSO OIDC, Slack, Teams, Mattermost ou SIEM.
+                profil IA Ollama qwen2.5:3b, Podman ou Kubernetes / k3s), synchronisez votre CMDB
+                et connectez Jira, GitHub Issues, Linear, SSO OIDC, Slack, Teams ou Mattermost.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <a
@@ -245,8 +245,8 @@ export function ToronFinaleWebGL() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <strong>STACK &amp; INVARIANTS TORON</strong>
-              <span>Tori IA locale (Ollama + RAG RBAC) · EU AI Act 2024/1689 &amp; ISO/IEC 42001</span>
-              <span>Revues d&apos;accès UAR SHA-256 · Automatisations Slack / Teams / Mattermost</span>
+              <span>Tori IA locale (Ollama qwen2.5:3b + RAG RBAC) · Sync CMDB &amp; IaC (GitHub, Entra, GLPI, K8s)</span>
+              <span>Workflows QUAND -&gt; SI -&gt; ALORS · Ticketing Jira / GitHub / Linear · EU AI Act · UAR SHA-256</span>
               <span>./install.sh · Docker / Podman / K8s · PostgreSQL RLS · SSO OIDC · Pack Audit ZIP</span>
             </div>
           </div>

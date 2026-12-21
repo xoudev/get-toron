@@ -152,9 +152,10 @@ export function App() {
               <div className="hero-right-copy">
                 <p>
                   Toron unifie 10 référentiels (ISO/IEC 27001:2022, NIS 2 / ReCyF, DORA, SecNumCloud,
-                  RGPD, SOC 2, HDS, ISO 9001/22301/27701) et ajoute l&apos;assistant IA local Tori
-                  (Ollama + RAG souverain), les revues d&apos;accès UAR SHA-256, la gouvernance EU AI
-                  Act (2024/1689) et les automatisations Slack / Teams / Mattermost.
+                  RGPD, SOC 2, HDS, ISO 9001/22301/27701) avec l&apos;assistant IA local Tori
+                  (Ollama qwen2.5:3b + RAG), la découverte auto &amp; sync CMDB (GitHub, GitLab,
+                  Entra ID, GLPI, Docker/K8s/Terraform), les workflows visuels QUAND -&gt; SI -&gt; ALORS
+                  et l&apos;intégration native Jira / GitHub Issues / Linear.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
                   <a
@@ -183,7 +184,7 @@ export function App() {
             </div>
 
             <div className="hero-bottom-cue">
-              <span>10 RÉFÉRENTIELS · IA LOCALE TORI (OLLAMA RAG) · EU AI ACT · REVUES UAR · AUTOMATISATIONS SLACK/TEAMS · SHA-256</span>
+              <span>10 RÉFÉRENTIELS · TORI IA LOCALE (QWEN2.5:3B) · SYNC CMDB &amp; IAC · WORKFLOWS QUAND -&gt; SI -&gt; ALORS · JIRA / GITHUB / LINEAR</span>
               <span>DÉFILER POUR EXPLORER</span>
             </div>
           </div>
